@@ -2,12 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostRow from '../components/PostRow.astro';
 import Pagination from '../components/Pagination.astro';
-import { getPosts } from '../lib/content';
+import { getPosts, getTags } from '../lib/content';
 import { SITE } from '../consts';
-import { collectTags } from '../lib/utils';
 
 const all = await getPosts();
-const tags = collectTags(all).slice(0, 14);
+const tags = (await getTags()).slice(0, 14);
 
 const pageSize = SITE.postsPerPage;
 const lead = all[0];

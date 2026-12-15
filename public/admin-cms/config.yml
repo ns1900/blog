@@ -57,11 +57,14 @@ collections:
       - {
           name: tags,
           label: 分类,
-          widget: select,
-          options: [影评, 游戏],
+          widget: relation,
+          collection: categories,
+          search_fields: [name],
+          value_field: name,
+          display_fields: [name],
           multiple: true,
           required: false,
-          hint: '只能选「影评」或「游戏」，可多选',
+          hint: '从「分类管理」里选，可多选；想新增或删掉分类，到左侧「分类管理」操作',
         }
       - {
           name: cover,
@@ -75,3 +78,21 @@ collections:
       - { name: pinned, label: 置顶, widget: boolean, default: false, required: false }
       - { name: draft, label: 草稿, widget: boolean, default: false, required: false }
       - { name: body, label: 正文, widget: markdown }
+
+  # 分类管理：每个分类是一个小文件，可自由新增 / 删除
+  - name: categories
+    label: 分类管理
+    label_singular: 分类
+    folder: src/content/categories
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{name}}'
+    summary: '{{name}}'
+    fields:
+      - {
+          name: name,
+          label: 分类名称,
+          widget: string,
+          hint: '比如「影评」。保存后即可在文章的「分类」里选用；删除这个分类不会影响已有文章',
+        }

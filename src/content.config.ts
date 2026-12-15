@@ -40,4 +40,17 @@ const posts = defineCollection({
     }),
 });
 
-export const collections = { posts };
+/**
+ * 分类集合
+ * 后台「分类管理」里新增/删除的每个分类对应一个小 md 文件，
+ * 网站会把它和文章实际用到的 tags 合并后展示。
+ */
+const categories = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/categories' }),
+  schema: () =>
+    z.object({
+      name: z.string(),
+    }),
+});
+
+export const collections = { posts, categories };
